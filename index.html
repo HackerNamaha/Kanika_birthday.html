@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Kanika 🎉</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #2b1055, #000);
+      font-family: "Poppins", system-ui, sans-serif;
+      color: #fff;
+    }
+
+    /* Canvas for fireworks */
+    #myCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+
+    /* Main birthday card */
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 30px 25px 35px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      animation: float 3s ease-in-out infinite alternate;
+    }
+
+    .title {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd166;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .highlight-name {
+      color: #ff6ec7;
+      font-weight: 700;
+    }
+
+    .friend-note {
+      margin-top: 15px;
+      font-style: italic;
+      color: #c3f0ff;
+    }
+
+    .from {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #ff9a9e;
+    }
+
+    .hearts {
+      margin-top: 20px;
+      font-size: 1.8rem;
+      animation: pulse 1.2s infinite;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #1b1b2f;
+      background: linear-gradient(135deg, #ffcf71, #ff9f1c);
+      box-shadow: 0 0 15px rgba(255, 159, 28, 0.7);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 20px rgba(255, 204, 128, 0.9);
+    }
+
+    /* Simple confetti at top */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      padding-top: 6px;
+      font-size: 1.2rem;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0px);
+      }
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.15);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Small screen tweaks */
+    @media (max-width: 600px) {
+      .card {
+        margin: 40px 15px;
+        padding: 22px 18px 26px;
+      }
+      .title {
+        font-size: 2rem;
+      }
+      .message {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fireworks background -->
+  <canvas id="myCanvas"></canvas>
+
+  <!-- Confetti emojis -->
+  <div class="confetti">
+    🎉✨🎂🎈🎆🎊
+  </div>
+
+  <!-- Birthday card content -->
+  <div class="card">
+    <div class="subtitle">Special Birthday Surprise</div>
+    <h1 class="title">Happy Birthday <span class="highlight-name">Kanika</span> 🎂</h1>
+
+    <p class="message">
+      Today is all about <span class="highlight-name">you</span> – your smile, your happiness, and your beautiful heart.
+      May your day sparkle brighter than these fireworks and your dreams grow bigger than the sky.
+    </p>
+
+    <p class="message">
+      Wishing you endless laughter, crazy memories, and whatever you truly deserve...
+      Stay the same sweet, strong and amazing person you are… 
+    </p>
+
+    <p class="friend-note">
+      As your friend, the only wish is that every new year of your life becomes more magical than the last.  
+      Always keep shining, birthday girl! 💛
+    </p>
+
+    <p class="from">
+      With lots of love,<br>
+      Your bro 💌
+    </p>
+
+    <div class="hearts">💖 💜 💙</div>
+
+    <button class="btn" onclick="triggerExtraFireworks()">
+      Click for more magic ✨
+    </button>
+  </div>
+
+  <!-- Fireworks script (Canvas) -->
+  <script>
+    // Simple fireworks from Slicker Me (adapted)
+    const max_fireworks = 6;
+    const max_sparks = 50;
+    let canvas = document.getElementById("myCanvas");
+    let context = canvas.getContext("2d");
+    let fireworks = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < max_fireworks; i++) {
+      let firework = { sparks: [] };
+      for (let n = 0; n < max_sparks; n++) {
+        let spark = {
+          vx: Math.random() * 5 + 0.5,
+          vy: Math.random() * 5 + 0.5,
+          weight: Math.random() * 0.3 + 0.03,
+          red: Math.floor(Math.random() * 2),
+          green: Math.floor(Math.random() * 2),
+          blue: Math.floor(Math.random() * 2),
+        };
+        if (Math.random() > 0.5) spark.vx = -spark.vx;
+        if (Math.random() > 0.5) spark.vy = -spark.vy;
+        firework.sparks.push(spark);
+      }
+      fireworks.push(firework);
+      resetFirework(firework);
+    }
+
+    function resetFirework(firework, forcedX = null, forcedY = null) {
+      firework.x =
+        forcedX !== null ? forcedX : Math.floor(Math.random() * canvas.width);
+      firework.y =
+        forcedY !== null ? forcedY : canvas.height - Math.random() * 50;
+      firework.age = 0;
+      firework.phase = "fly";
+    }
+
+    function explode() {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      fireworks.forEach((firework, index) => {
+        if (firework.phase === "explode") {
+          firework.sparks.forEach((spark) => {
+            for (let i = 0; i < 10; i++) {
+              let trailAge = firework.age + i;
+              let x = firework.x + spark.vx * trailAge;
+              let y =
+                firework.y +
+                spark.vy * trailAge +
+                spark.weight * trailAge * spark.weight * trailAge;
+              let fade = i * 20 - firework.age * 2;
+              let r = Math.floor(spark.red * fade);
+              let g = Math.floor(spark.green * fade);
+              let b = Math.floor(spark.blue * fade);
+              context.beginPath();
+              context.fillStyle = "rgba(" + r + "," + g + "," + b + ",1)";
+              context.rect(x, y, 3, 3);
+              context.fill();
+            }
+          });
+          firework.age++;
+          if (firework.age > 80 && Math.random() < 0.03) {
+            resetFirework(firework);
+          }
+        } else {
+          firework.y = firework.y - 12;
+          for (let spark = 0; spark < 15; spark++) {
+            context.beginPath();
+            context.fillStyle =
+              "rgba(" +
+              index * 50 +
+              "," +
+              spark * 17 +
+              ",0,1)";
+            context.rect(
+              firework.x + Math.random() * spark - spark / 2,
+              firework.y + spark * 4,
+              3,
+              3
+            );
+            context.fill();
+          }
+          if (Math.random() < 0.002 || firework.y < 200) {
+            firework.phase = "explode";
+          }
+        }
+      });
+      window.requestAnimationFrame(explode);
+    }
+
+    function triggerExtraFireworks() {
+      fireworks.forEach((fw) => {
+        fw.phase = "explode";
+        fw.age = 0;
+      });
+    }
+
+    // Start animation
+    window.requestAnimationFrame(explode);
+
+    // Extra: fireworks on click
+    canvas.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const fw = fireworks[Math.floor(Math.random() * fireworks.length)];
+      resetFirework(fw, x, y);
+      fw.phase = "explode";
+    });
+  </script>
+</body>
+</html>
